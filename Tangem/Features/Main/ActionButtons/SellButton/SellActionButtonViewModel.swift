@@ -93,16 +93,12 @@ private extension SellActionButtonViewModel {
         tap()
     }
 
-    func handleFailedStateTap(reason: String) {
-        updateState(to: .restricted(reason: reason))
-        showRestrictionReason()
-    }
-
     private func handleInitialStateTap() {
         switch sellServiceState {
         case .initializing: handleInitializingStateTap()
-        case .initialized: handleInitializedStateTap()
-        case .failed(let error): handleFailedStateTap(reason: error.localizedDescription)
+        // The Transfer menu checks Sell for each token itself, so a failed sell service
+        // still opens it: Send and Swap don't depend on that service.
+        case .initialized, .failed: handleInitializedStateTap()
         }
     }
 }

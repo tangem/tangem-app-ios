@@ -333,8 +333,10 @@ private extension ActionButtonsViewModel {
 
             switch sellServiceState {
             case .initializing: viewModel.handleSellUpdatingState()
-            case .initialized: viewModel.handleSellUpdatedState()
-            case .failed(let error): viewModel.handleFailedSellState(error)
+            // The button opens the Transfer menu, whose Send and Swap options don't depend on the sell service,
+            // and which checks Sell for each token when that option is tapped. A failed sell service
+            // must not block the whole button.
+            case .initialized, .failed: viewModel.handleSellUpdatedState()
             }
         }
     }
@@ -354,18 +356,6 @@ private extension ActionButtonsViewModel {
         sellActionButtonViewModel.updateState(
             to: latestWalletModelsCount == 0 ? .disabled : .idle
         )
-    }
-
-    @MainActor
-    func handleFailedSellState(_ error: SellServiceState.SellServiceError) {
-        switch error {
-        case .networkError:
-            sellActionButtonViewModel.updateState(
-                to: .restricted(reason: error.localizedDescription)
-            )
-        case .countryNotSupported:
-            sellActionButtonViewModel.updateState(to: .idle)
-        }
     }
 }
 
