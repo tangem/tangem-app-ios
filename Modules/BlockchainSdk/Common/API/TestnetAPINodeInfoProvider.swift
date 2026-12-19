@@ -109,11 +109,11 @@ struct TestnetAPINodeInfoProvider {
             ]
         case .arbitrum:
             return [
-                .init(url: URL(string: "https://goerli-rollup.arbitrum.io/rpc")!),
+                .init(url: URL(string: "https://sepolia-rollup.arbitrum.io/rpc")!),
             ]
         case .optimism:
             return [
-                .init(url: URL(string: "https://goerli.optimism.io")!),
+                .init(url: URL(string: "https://sepolia.optimism.io")!),
             ]
         case .kava:
             return [

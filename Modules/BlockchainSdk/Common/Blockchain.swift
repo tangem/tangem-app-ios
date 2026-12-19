@@ -1016,9 +1016,9 @@ public extension Blockchain {
         case .polygon: return isTestnet ? 80001 : 137
         case .avalanche: return isTestnet ? 43113 : 43114
         case .fantom: return isTestnet ? 4002 : 250
-        case .arbitrum: return isTestnet ? 421613 : 42161
+        case .arbitrum: return isTestnet ? 421614 : 42161
         case .gnosis: return 100
-        case .optimism: return isTestnet ? 420 : 10
+        case .optimism: return isTestnet ? 11155420 : 10
         case .kava: return isTestnet ? 2221 : 2222
         case .cronos: return 25
         case .telos: return isTestnet ? 41 : 40

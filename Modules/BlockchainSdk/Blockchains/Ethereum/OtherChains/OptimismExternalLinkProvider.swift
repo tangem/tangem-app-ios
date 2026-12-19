@@ -14,14 +14,13 @@ struct OptimismExternalLinkProvider {
 
     init(isTestnet: Bool) {
         self.isTestnet = isTestnet
-        baseURL = isTestnet ? "https://goerli-optimism.etherscan.io/" : "https://optimistic.etherscan.io/"
+        baseURL = isTestnet ? "https://sepolia-optimism.etherscan.io/" : "https://optimistic.etherscan.io/"
     }
 }
 
 extension OptimismExternalLinkProvider: ExternalLinkProvider {
     var testnetFaucetURL: URL? {
-        // Another one https://faucet.paradigm.xyz
-        return URL(string: "https://optimismfaucet.xyz")!
+        return URL(string: "https://www.alchemy.com/faucets/optimism-sepolia")
     }
 
     func url(transaction hash: String) -> URL? {
