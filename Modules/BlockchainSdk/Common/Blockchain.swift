@@ -1192,10 +1192,31 @@ public extension Blockchain {
         }
 
         if isTestnet {
-            return BIP44(coinType: 1).buildPath()
+            return testnetDerivationPath
         }
 
         return style.provider.derivationPath(for: self)
+    }
+}
+
+extension Blockchain {
+    /// One shared path for every testnet: BIP44 with coin type 1.
+    /// SLIP-0010 ed25519 only supports hardened derivation, so for that curve every node is hardened.
+    /// The plain BIP44 path ends in non-hardened change/index nodes, which ed25519_slip0010 key derivation rejects.
+    var testnetDerivationPath: DerivationPath {
+        let bip44 = BIP44(coinType: 1)
+
+        guard curve == .ed25519_slip0010 else {
+            return bip44.buildPath()
+        }
+
+        return DerivationPath(nodes: [
+            .hardened(BIP44.purpose),
+            .hardened(bip44.coinType),
+            .hardened(bip44.account),
+            .hardened(bip44.change.index),
+            .hardened(bip44.addressIndex),
+        ])
     }
 }
 

@@ -260,6 +260,26 @@ struct DerivationUtilTests {
         }
     }
 
+    /// The shared testnet path (BIP44, coin type 1) as used for ed25519_slip0010 testnets must derive,
+    /// while the plain BIP44 variant with non-hardened change/index nodes must not.
+    @Test
+    func edTestnetDerivationPath() throws {
+        let result = try DerivationUtil.deriveKeys(
+            entropy: entropy,
+            derivationPath: try DerivationPath(rawPath: "m/44'/1'/0'/0'/0'"),
+            curve: .ed25519_slip0010
+        )
+        #expect(!result.publicKey.isEmpty)
+
+        #expect(throws: MobileWalletError.failedToDeriveKey) {
+            try DerivationUtil.deriveKeys(
+                entropy: entropy,
+                derivationPath: try DerivationPath(rawPath: "m/44'/1'/0'/0/0"),
+                curve: .ed25519_slip0010
+            )
+        }
+    }
+
     @Test
     func edDeriveFromMasterKey() throws {
         let result = try DerivationUtil.deriveKeys(
