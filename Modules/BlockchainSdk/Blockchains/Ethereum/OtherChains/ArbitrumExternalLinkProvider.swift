@@ -14,18 +14,18 @@ struct ArbitrumExternalLinkProvider {
 
     init(isTestnet: Bool) {
         self.isTestnet = isTestnet
-        baseURL = isTestnet ? "https://testnet.arbiscan.io/" : "https://arbiscan.io/"
+        baseURL = isTestnet ? "https://sepolia.arbiscan.io/" : "https://arbiscan.io/"
     }
 }
 
 extension ArbitrumExternalLinkProvider: ExternalLinkProvider {
     var testnetFaucetURL: URL? {
-        return URL(string: "https://nileex.io/join/getJoinPage")
+        return URL(string: "https://www.alchemy.com/faucets/arbitrum-sepolia")
     }
 
     func url(transaction hash: String) -> URL? {
         if isTestnet {
-            return URL(string: "https://testnet.arbiscan.io/tx/\(hash)")
+            return URL(string: "https://sepolia.arbiscan.io/tx/\(hash)")
         }
 
         return URL(string: "https://arbiscan.io/tx/\(hash)")
