@@ -15,7 +15,8 @@ struct SolanaExternalLinkProvider {
 
     init(isTestnet: Bool) {
         self.isTestnet = isTestnet
-        cluster = isTestnet ? "?cluster=testnet" : ""
+        // The app's Solana testnet runs on devnet, see `WalletNetworkServiceFactory.makeSolanaNetworkService`.
+        cluster = isTestnet ? "?cluster=devnet" : ""
     }
 }
 
@@ -31,7 +32,8 @@ extension SolanaExternalLinkProvider: ExternalLinkProvider {
     func url(address: String, contractAddress: String?) -> URL? {
         var urlString = baseUrl + "account/" + address + cluster
         if let contractAddress {
-            urlString += "?&token_address=" + contractAddress + "#transfers"
+            let separator = cluster.isEmpty ? "?" : "&"
+            urlString += separator + "token_address=" + contractAddress + "#transfers"
         }
         return URL(string: urlString)
     }
